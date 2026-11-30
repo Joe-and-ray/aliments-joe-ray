@@ -114,7 +114,7 @@
   },
 
   "eva": {
-    "status": { "en": "Coming soon · Still water first", "fr": "Bientôt · L’eau plate en premier" },
+    "status": { "en": "Coming soon · Late December 2026", "fr": "Bientôt · Fin décembre 2026" },
     "title": { "en": "Acqua eVa Premium", "fr": "Acqua eVa Premium" },
     "tagline": { "en": "Italy, at your table.", "fr": "L’Italie, à votre table." },
     "body": {
@@ -122,22 +122,22 @@
       "fr": "Une eau minérale naturelle italienne dans une bouteille de verre distinctive, au fond sculpté en montagne, faite pour se démarquer à table."
     },
     "exclusive": { "en": "Exclusively in Canada through Les Aliments Joe & Ray Ltée.", "fr": "En exclusivité au Canada chez Les Aliments Joe & Ray Ltée." },
-    "format": { "en": "750 mL still", "fr": "750 mL plate" },
+    "format": { "en": "750 mL still & sparkling", "fr": "750 mL plate et gazéifiée" },
     "case": { "en": "12 bottles per case", "fr": "12 bouteilles par caisse" },
     "still": { "en": "Still (white cap)", "fr": "Plate (bouchon blanc)" },
-    "still_when": { "en": "Expected December 2026", "fr": "Prévue en décembre 2026" },
+    "still_when": { "en": "Expected late December 2026", "fr": "Prévue fin décembre 2026" },
     "sparkling": { "en": "Sparkling (black cap)", "fr": "Gazéifiée (bouchon noir)" },
-    "sparkling_when": { "en": "Coming later · no arrival date confirmed", "fr": "Plus tard · aucune date confirmée" },
+    "sparkling_when": { "en": "Expected late December 2026", "fr": "Prévue fin décembre 2026" },
     "note": {
-      "en": "Expected still-water arrival at Joe & Ray is subject to change. Customer delivery timing will be confirmed after receipt.",
-      "fr": "L’arrivée de l’eau plate chez Joe & Ray peut changer. Les délais de livraison seront confirmés après la réception."
+      "en": "Expected arrival of both still and sparkling water at Joe & Ray is subject to change. Customer delivery timing will be confirmed after receipt.",
+      "fr": "L’arrivée des eaux plate et gazéifiée chez Joe & Ray peut changer. Les délais de livraison seront confirmés après la réception."
     },
-    "cta": { "en": "Ask about still-water pricing & availability", "fr": "Demander les prix et les disponibilités de l’eau plate" },
+    "cta": { "en": "Ask about pricing & availability", "fr": "Demander les prix et les disponibilités" },
     "image_alt": {
       "en": "Acqua eVa Premium 750 mL still (white cap) and sparkling (black cap) glass bottles",
       "fr": "Bouteilles de verre Acqua eVa Premium 750 mL, plate (bouchon blanc) et gazéifiée (bouchon noir)"
     },
-    "prefill": { "en": "I'd like pricing and availability for Acqua eVa still water.", "fr": "J’aimerais connaître le prix et la disponibilité de l’eau plate Acqua eVa." }
+    "prefill": { "en": "I'd like pricing and availability for Acqua eVa still and sparkling water.", "fr": "J’aimerais connaître les prix et les disponibilités des eaux plate et gazéifiée Acqua eVa." }
   },
 
   "services": {
