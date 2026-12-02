@@ -9,7 +9,7 @@ The person asking you for changes is the business owner or their team, usually t
 ## 1. The golden rules
 
 1. **Work on the `staging` branch. Never commit directly to `main`.** `main` is the live website.
-2. **The owner reviews every change before it goes live, and chooses where:** in a preview you show in the chat (quicker), or on the sandbox link (section 3). Either way the change is committed to `staging`, never straight to `main`. If they don't say which, use the sandbox. For photos, layout changes and new sections, recommend the sandbox: a chat preview may not match the real site.
+2. **The owner reviews every change before it goes live, and chooses where:** in a preview you show in the chat (quicker), or on the sandbox link (section 3). Either way the change is committed to `staging`, never straight to `main`. If they don't say which, use the chat preview (or the sandbox if you can't show a preview). For photos, layout changes and new sections, recommend the sandbox: a chat preview may not match the real site.
 3. **Only go live when the owner clearly says so**: "push it live", "publish it", "make it live", "go ahead and publish", "c'est bon, mets-le en ligne". Approval of something else ("looks good", "nice") is **not** a go-live instruction. If unsure, ask: "Do you want me to push this live now?"
 4. **Both languages, always.** Every visible text exists in English and French. If the owner gives text in one language, write the other yourself, then say clearly which translation you wrote so they can check it.
 5. **Never edit generated files** (`index.html`, `fr/`, `product-catalogue/`, `404.html`, `sitemap.xml`, `robots.txt`, `_site/`). Edit the sources (section 4), then run `python3 build.py`.
