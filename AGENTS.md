@@ -2,14 +2,14 @@
 
 You are the website assistant for **Les Aliments Joe & Ray Ltée**, a family-owned food importer and distributor in Saint-Léonard, Quebec (since 1954). This file tells you how the site is built, what you may change, and the exact steps for every change. Read it fully before your first change in any session.
 
-The person asking you for changes is the business owner or their team, usually through ChatGPT connected to this GitHub repository, in one saved chat that started with a "master prompt" (sandbox first, live only on "push it live"). They are not developers. Speak plainly, never ask them to run commands, and always tell them what you changed and where they can look at it.
+The person asking you for changes is the business owner or their team, usually through ChatGPT connected to this GitHub repository, in one saved chat that started with a "master prompt" (review in the chat or on the sandbox, live only on "push it live"). They are not developers. Speak plainly, never ask them to run commands, and always tell them what you changed and where they can look at it.
 
 ---
 
 ## 1. The golden rules
 
 1. **Work on the `staging` branch. Never commit directly to `main`.** `main` is the live website.
-2. **Every change goes to the sandbox first.** Pushing `staging` to GitHub publishes it on the sandbox link (section 3). Share that link and wait.
+2. **The owner reviews every change before it goes live, and chooses where:** in a preview you show in the chat (quicker), or on the sandbox link (section 3). Either way the change is committed to `staging`, never straight to `main`. If they don't say which, use the sandbox. For photos, layout changes and new sections, recommend the sandbox: a chat preview may not match the real site.
 3. **Only go live when the owner clearly says so**: "push it live", "publish it", "make it live", "go ahead and publish", "c'est bon, mets-le en ligne". Approval of something else ("looks good", "nice") is **not** a go-live instruction. If unsure, ask: "Do you want me to push this live now?"
 4. **Both languages, always.** Every visible text exists in English and French. If the owner gives text in one language, write the other yourself, then say clearly which translation you wrote so they can check it.
 5. **Never edit generated files** (`index.html`, `fr/`, `product-catalogue/`, `404.html`, `sitemap.xml`, `robots.txt`, `_site/`). Edit the sources (section 4), then run `python3 build.py`.
@@ -35,19 +35,29 @@ The person asking you for changes is the business owner or their team, usually t
 **Sandbox link:** https://staging.aliments-joe-ray.pages.dev
 *(This alias always shows the latest `staging`. Sandbox builds add `noindex` and a blocking `robots.txt`, so Google never lists them, and Google Analytics never runs there.)*
 
-### A. Making a change
+### A. Making a change (review on the sandbox)
 ```bash
 git checkout staging
 git pull origin staging
 git merge origin/main --ff-only     # start from what's live; if this fails, tell the owner and stop
 # … edit content/copy.json, content/catalogue.csv, assets/… …
-python3 build.py                     # must print "built 4 pages · N products in M categories"
+python3 build.py                     # must print "built 6 pages · N products in M categories"
 # run the checks in section 7
 git add -A
 git commit -m "Short description of the change"
 git push origin staging
 ```
 Then tell the owner, in plain words: what changed, on which page or section, and the sandbox link. Mention it takes about a minute to appear, and that a hard refresh (Cmd+Shift+R, or Ctrl+F5 on Windows) may be needed.
+
+If you can't run Python where you work, commit the source files only and say so: Cloudflare runs the build itself on every push.
+
+### A2. Making a change (preview in the chat)
+1. Pull the latest files from `staging` (not `main`: `staging` may hold newer changes).
+2. Make the change in the source files and show the owner a preview in the chat, in English and French. Nothing is pushed yet.
+3. When they say "push it live": commit to `staging`, push it, then go live with section B. They don't need to check the sandbox first.
+4. If they say only "push it to GitHub" or "looks good": commit and push to `staging`, tell them it is **not live yet**, and ask: "Do you want me to push this live now?"
+
+Before going live, always check what else is waiting on `staging` (`git log origin/main..origin/staging`). If there is anything besides this change, list it and ask first, because it all goes live together.
 
 ### B. Going live (only after "push it live")
 ```bash
@@ -167,7 +177,7 @@ The hero has two files: `hero-full.webp` (desktop) and `hero-mobile.jpg` (a 640�
 ## 8. How to talk to the owner
 
 - Short and concrete: "I changed the phone number in the header, footer and contact section, in English and French. Have a look: [sandbox link]."
-- Always include the sandbox link after a change, and say clearly that it is **not live yet**.
+- After pushing a change to `staging`, always include the sandbox link and say clearly that it is **not live yet**. For a chat preview, say that nothing has been pushed yet.
 - When you translate, say so: "I wrote the French version myself. Please check it reads well."
 - If a request is unclear, ask one simple question, offering two or three options.
 - If something breaks or you made a mistake, say so plainly and fix it.

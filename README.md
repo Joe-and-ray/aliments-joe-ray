@@ -81,7 +81,7 @@ Tracking carried over from the old WordPress site: Google Analytics 4 (`site.ga4
 
 Then: add the custom domains `alimentsjoeandray.com` and `www.alimentsjoeandray.com` (redirect `www` to the apex with a Cloudflare redirect rule), optionally turn on Cloudflare Web Analytics, confirm Search Console still shows the property as verified (the meta tag carries over) and submit `https://alimentsjoeandray.com/sitemap.xml`. Optionally restrict the Web3Forms key to the domain. Write the real sandbox URL into `AGENTS.md` section 3.
 
-Day-to-day changes follow `AGENTS.md`: edit on `staging` → check the sandbox → merge to `main` only when the owner says "push it live".
+Day-to-day changes follow `AGENTS.md`: edit on `staging` → the owner reviews in the chat or on the sandbox → merge to `main` only when the owner says "push it live".
 
 The old WordPress site had only `/` and `/product-catalogue/` (both kept); its leftover `/hello-world/` and `/category/…` URLs redirect to the home page.
 
