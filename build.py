@@ -375,7 +375,46 @@ def home(lang):
     eva_prefill = quote(C["eva"]["prefill"][lang])
     ws_prefill = quote(C["wholesale"]["prefill"][lang])
 
+    # Temporary holiday greeting; scoped to the home page and removed after Jan 4.
+    holiday_copy = {
+        "en": ("Happy Holidays!", "From our family to yours, we wish you a wonderful holiday season and a happy, healthy and prosperous New Year.", "Thank you for your continued trust and loyalty.", "Quality speaks. Service proves it."),
+        "fr": ("Joyeuses Fêtes !", "De notre famille à la vôtre, nous vous souhaitons de merveilleuses Fêtes ainsi qu’une nouvelle année remplie de bonheur, de santé et de prospérité.", "Merci pour votre confiance et votre fidélité.", "La qualité parle. Le service le prouve.")
+    }
+    ht, hm, hthanks, hs = map(escape, holiday_copy[lang])
+    garland = "".join(
+        f'<g transform="translate({x},12) rotate({(-1)**i*24})"><path d="M0 -20V32 M0 25L-22 0 M0 18L22 -5 M0 10L-19 -13 M0 3L18 -19" stroke="#39765a" stroke-width="6" stroke-linecap="round"/><path d="M0 24L-12 8 M0 18L12 2 M0 10L-10 -6" stroke="#80a67b" stroke-width="2"/><circle cx="0" cy="29" r="3" fill="#f7d88d"/></g>'
+        for i, x in enumerate(range(0, 1201, 24))
+    )
+    ornaments = "".join(f'<path d="M{x} 10V40" stroke="#d4b36c"/><circle cx="{x}" cy="48" r="9" fill="{color}"/>' for x, color in [(70,"#cf2a38"),(250,"#d4b36c"),(470,"#cf2a38"),(730,"#d4b36c"),(950,"#cf2a38"),(1130,"#d4b36c")])
+    holiday = f"""
+<style>
+.jr-holiday {{ position:relative; overflow:hidden; isolation:isolate; text-align:center; background:#063e30; color:#fff; padding:0 20px 30px; border-bottom:3px solid #d4b36c; }}
+.jr-holiday[hidden] {{ display:none !important; }}
+.jr-holiday-garland {{ display:block; width:calc(100% + 40px); height:64px; margin:0 -20px 12px; }}
+.jr-holiday h2 {{ color:#f5d99a; font-size:clamp(2rem,5vw,3.4rem); line-height:1.1; margin:10px 0 14px; }}
+.jr-holiday p {{ max-width:680px; margin:10px auto; color:#fff; line-height:1.55; }}
+.jr-holiday .jr-gold {{ color:#f5d99a; }}
+.jr-holiday .jr-sign {{ font-weight:700; }}
+.jr-holiday-snow {{ position:absolute; inset:0; pointer-events:none; z-index:-1; background-image:radial-gradient(circle,#ffffff55 1px,transparent 2px),radial-gradient(circle,#ffffff33 1px,transparent 2px); background-size:83px 91px,127px 139px; animation:jr-snow 18s linear infinite; }}
+@keyframes jr-snow {{ to {{ background-position:0 182px,0 278px; }} }}
+@media(prefers-reduced-motion:reduce) {{ .jr-holiday-snow {{ animation:none; }} }}
+@media(max-width:480px) {{ .jr-holiday {{ padding-bottom:22px; }} .jr-holiday-garland {{ height:48px; }} }}
+</style>
+<section class="jr-holiday" id="jr-holiday" aria-labelledby="jr-holiday-title">
+  <div class="jr-holiday-snow" aria-hidden="true"></div>
+  <svg class="jr-holiday-garland" viewBox="0 0 1200 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">{garland}{ornaments}</svg>
+  <p class="jr-gold jr-sign">LES ALIMENTS JOE &amp; RAY LTÉE</p>
+  <h2 id="jr-holiday-title">{ht}</h2>
+  <p>{hm}</p>
+  <p class="jr-gold">{hthanks}</p>
+  <p class="jr-sign">{hs}</p>
+</section>
+<script>
+if (new Date() >= new Date('2027-01-05T00:00:00-05:00')) document.getElementById('jr-holiday').hidden = true;
+</script>
+"""
     body = f"""
+{holiday}
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy">
