@@ -385,12 +385,15 @@ def home(lang):
         f'<g transform="translate({x},12) rotate({(-1)**i*24})"><path d="M0 -20V32 M0 25L-22 0 M0 18L22 -5 M0 10L-19 -13 M0 3L18 -19" stroke="#39765a" stroke-width="6" stroke-linecap="round"/><path d="M0 24L-12 8 M0 18L12 2 M0 10L-10 -6" stroke="#80a67b" stroke-width="2"/><circle cx="0" cy="29" r="3" fill="#f7d88d"/></g>'
         for i, x in enumerate(range(0, 1201, 24))
     )
-    ornaments = "".join(f'<path d="M{x} 10V40" stroke="#d4b36c"/><circle cx="{x}" cy="48" r="9" fill="{color}"/>' for x, color in [(70,"#cf2a38"),(250,"#d4b36c"),(470,"#cf2a38"),(730,"#d4b36c"),(950,"#cf2a38"),(1130,"#d4b36c")])
+    ornaments = "".join(f'<svg class="jr-bauble" viewBox="0 0 48 90" aria-hidden="true" focusable="false"><path d="M24 0V{length}" stroke="#f5d99a" stroke-width="1.5"/><rect x="20" y="{length}" width="8" height="6" rx="2" fill="#f5d99a"/><circle cx="24" cy="{length+24}" r="19" fill="{color}" stroke="#f5d99a" stroke-width="1.2"/><ellipse cx="17" cy="{length+17}" rx="5" ry="8" fill="#fff" opacity=".38"/></svg>' for length, color in [(18,"#cf2a38"),(35,"#d4b36c"),(22,"#cf2a38"),(35,"#d4b36c"),(18,"#cf2a38"),(28,"#d4b36c")])
     holiday = f"""
 <style>
 .jr-holiday {{ position:relative; overflow:hidden; isolation:isolate; text-align:center; background:#063e30; color:#fff; padding:0 20px 30px; border-bottom:3px solid #d4b36c; }}
 .jr-holiday[hidden] {{ display:none !important; }}
 .jr-holiday-garland {{ display:block; width:calc(100% + 40px); height:64px; margin:0 -20px 12px; }}
+.jr-baubles {{ display:flex; justify-content:space-around; position:relative; max-width:1100px; margin:-36px auto 8px; height:90px; pointer-events:none; }}
+.jr-bauble {{ display:block; width:48px; height:90px; flex:0 0 48px; }}
+@media(max-width:480px) {{ .jr-baubles {{ margin-top:-28px; }} .jr-bauble {{ width:42px; flex-basis:42px; }} }}
 .jr-holiday h2 {{ color:#f5d99a; font-size:clamp(2rem,5vw,3.4rem); line-height:1.1; margin:10px 0 14px; }}
 .jr-holiday p {{ max-width:680px; margin:10px auto; color:#fff; line-height:1.55; }}
 .jr-holiday .jr-gold {{ color:#f5d99a; }}
@@ -402,7 +405,8 @@ def home(lang):
 </style>
 <section class="jr-holiday" id="jr-holiday" aria-labelledby="jr-holiday-title">
   <div class="jr-holiday-snow" aria-hidden="true"></div>
-  <svg class="jr-holiday-garland" viewBox="0 0 1200 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">{garland}{ornaments}</svg>
+  <svg class="jr-holiday-garland" viewBox="0 0 1200 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">{garland}</svg>
+  <div class="jr-baubles" aria-hidden="true">{ornaments}</div>
   <p class="jr-gold jr-sign">LES ALIMENTS JOE &amp; RAY LTÉE</p>
   <h2 id="jr-holiday-title">{ht}</h2>
   <p>{hm}</p>
