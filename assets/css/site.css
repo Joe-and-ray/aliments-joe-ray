@@ -424,10 +424,12 @@ details[open] .faq-icon { transform: rotate(45deg); background: var(--ink); bord
 .release li:first-child { border-top: 1px solid var(--line-light); }
 .release strong { font-weight: 600; color: #fff; }
 .release span:last-child { font-size: .88rem; text-align: right; }
-.release li[data-state="later"] { opacity: .65; }
-.cap { width: 16px; height: 16px; border-radius: 50%; justify-self: center; }
-.cap-white { background: #fff; }
-.cap-black { background: #111; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .4); }
+.eva-check { color: #a8e5be; justify-self: center; }
+.eva-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); margin-top: 22px; }
+.eva-gallery figure { margin: 0; min-width: 0; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--r); }
+.eva-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.eva-gallery figure:first-child img { object-fit: contain; background: #101714; }
+.eva-gallery figcaption { padding: 13px 16px; font-family: var(--display); font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
 .fine { font-size: .82rem; }
 
 /* contact */
@@ -634,6 +636,12 @@ mark { background: #fbe7a1; color: inherit; border-radius: 3px; padding: 0 1px; 
 
   .panel-dark { margin-inline: calc(-1 * var(--gutter) / 2); border-radius: var(--r); }
   .eva-copy { padding: 28px 20px 32px; gap: 14px; }
+  .eva-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; gap: 12px; }
+  .eva-gallery img { aspect-ratio: 3 / 4; }
+  .eva-gallery figure:first-child img { object-fit: cover; }
+  .eva-gallery figure:last-child { grid-column: 1 / -1; }
+  .eva-gallery figure:last-child img { aspect-ratio: 16 / 9; }
+  .eva-gallery figcaption { padding: 10px 12px; font-size: .9rem; }
   .release li { grid-template-columns: 20px 1fr; }
   .release span:last-child { grid-column: 2; text-align: left; }
   .eva .btn { width: 100%; white-space: normal; text-align: center; padding-block: 12px; }

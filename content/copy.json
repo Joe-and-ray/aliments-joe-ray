@@ -58,7 +58,7 @@
     "products": { "en": "Products", "fr": "Produits" },
     "testimonials": { "en": "Reviews", "fr": "Avis" },
     "wholesale": { "en": "Wholesale", "fr": "Vente en gros" },
-    "coming_soon": { "en": "Coming soon", "fr": "Bientôt" },
+    "coming_soon": { "en": "Acqua eVa", "fr": "Acqua eVa" },
     "faq": { "en": "FAQ", "fr": "FAQ" },
     "catalogue": { "en": "Catalogue", "fr": "Catalogue" },
     "contact": { "en": "Contact us", "fr": "Nous joindre" },
@@ -79,7 +79,7 @@
   },
 
   "announce": {
-    "link": { "en": "Coming soon: Acqua eVa, exclusive in Canada", "fr": "Bientôt : Acqua eVa, en exclusivité au Canada" }
+    "link": { "en": "Now available: Acqua eVa", "fr": "Acqua eVa : maintenant disponible" }
   },
 
   "hero": {
@@ -114,7 +114,7 @@
   },
 
   "eva": {
-    "status": { "en": "Coming soon · Late December 2026", "fr": "Bientôt · Fin décembre 2026" },
+    "status": { "en": "Now available", "fr": "Maintenant disponible" },
     "title": { "en": "Acqua eVa Premium", "fr": "Acqua eVa Premium" },
     "tagline": { "en": "Italy, at your table.", "fr": "L’Italie, à votre table." },
     "body": {
@@ -124,18 +124,26 @@
     "exclusive": { "en": "Exclusively in Canada through Les Aliments Joe & Ray Ltée.", "fr": "En exclusivité au Canada chez Les Aliments Joe & Ray Ltée." },
     "format": { "en": "750 mL still & sparkling", "fr": "750 mL plate et gazéifiée" },
     "case": { "en": "12 bottles per case", "fr": "12 bouteilles par caisse" },
-    "still": { "en": "Still (white cap)", "fr": "Plate (bouchon blanc)" },
-    "still_when": { "en": "Expected late December 2026", "fr": "Prévue fin décembre 2026" },
-    "sparkling": { "en": "Sparkling (black cap)", "fr": "Gazéifiée (bouchon noir)" },
-    "sparkling_when": { "en": "Expected late December 2026", "fr": "Prévue fin décembre 2026" },
+    "still": { "en": "Still water", "fr": "Eau plate" },
+    "still_when": { "en": "Available now", "fr": "Disponible" },
+    "sparkling": { "en": "Sparkling water", "fr": "Eau gazéifiée" },
+    "sparkling_when": { "en": "Available now", "fr": "Disponible" },
     "note": {
-      "en": "Expected arrival of both still and sparkling water at Joe & Ray is subject to change. Customer delivery timing will be confirmed after receipt.",
-      "fr": "L’arrivée des eaux plate et gazéifiée chez Joe & Ray peut changer. Les délais de livraison seront confirmés après la réception."
+      "en": "Contact our team to confirm order quantities and delivery options.",
+      "fr": "Communiquez avec notre équipe pour confirmer les quantités et les options de livraison."
     },
     "cta": { "en": "Ask about pricing & availability", "fr": "Demander les prix et les disponibilités" },
     "image_alt": {
-      "en": "Acqua eVa Premium 750 mL still (white cap) and sparkling (black cap) glass bottles",
-      "fr": "Bouteilles de verre Acqua eVa Premium 750 mL, plate (bouchon blanc) et gazéifiée (bouchon noir)"
+      "en": "Acqua eVa Premium 750 mL still and sparkling glass bottles",
+      "fr": "Bouteilles de verre Acqua eVa Premium 750 mL, plate et gazéifiée"
+    },
+    "gallery": {
+      "still_caption": { "en": "Still mineral water", "fr": "Eau minérale plate" },
+      "still_alt": { "en": "Acqua eVa still water glass bottle on a reflective surface", "fr": "Bouteille de verre d’eau plate Acqua eVa sur une surface réfléchissante" },
+      "detail_caption": { "en": "Signature glass bottle", "fr": "Bouteille de verre distinctive" },
+      "detail_alt": { "en": "Close-up of Acqua eVa sparkling water labels on the bottling line", "fr": "Gros plan des étiquettes d’eau gazéifiée Acqua eVa sur la chaîne d’embouteillage" },
+      "case_caption": { "en": "Wholesale packaging", "fr": "Emballage pour la vente en gros" },
+      "case_alt": { "en": "Acqua eVa Premium branded wholesale case", "fr": "Caisse d’eau Acqua eVa Premium" }
     },
     "prefill": { "en": "I'd like pricing and availability for Acqua eVa still and sparkling water.", "fr": "J’aimerais connaître les prix et les disponibilités des eaux plate et gazéifiée Acqua eVa." }
   },
@@ -333,8 +341,8 @@
   },
 
   "coming_soon": {
-    "eyebrow": { "en": "Coming soon", "fr": "Bientôt" },
-    "title": { "en": "New on our shelves, soon.", "fr": "Bientôt sur nos tablettes." },
+    "eyebrow": { "en": "New arrival", "fr": "Nouveauté" },
+    "title": { "en": "Acqua eVa has arrived.", "fr": "Acqua eVa est arrivée." },
     "lead": { "en": "Contact us for wholesale availability.", "fr": "Contactez-nous pour connaître la disponibilité pour les commandes en gros." }
   },
 

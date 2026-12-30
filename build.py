@@ -533,21 +533,35 @@ if (new Date() >= new Date('2027-01-05T00:00:00-05:00')) document.getElementById
       <p class="lead">{get("coming_soon.lead", lang)}</p>
     </header>
     <article class="eva panel-dark" id="acqua-eva">
-      <figure class="eva-media"><img src="/assets/img/acqua-eva.jpg" alt="{get('eva.image_alt', lang)}" loading="lazy" width="733" height="1100"></figure>
+      <figure class="eva-media"><img src="{v('/assets/img/acqua-eva.jpg')}" alt="{get('eva.image_alt', lang)}" loading="lazy" width="733" height="1100"></figure>
       <div class="eva-copy">
         <p class="status">{get("eva.status", lang)}</p>
         <h3 class="eva-title">{get("eva.title", lang)}</h3>
         <p class="tagline">{get("eva.tagline", lang)}</p>
         <p>{get("eva.body", lang)} {get("eva.exclusive", lang)}</p>
         <ul class="specs"><li>{get("eva.format", lang)}</li><li>{get("eva.case", lang)}</li></ul>
-        <ol class="release">
-          <li data-state="scheduled"><span class="cap cap-white" aria-hidden="true"></span><strong>{get("eva.still", lang)}</strong><span>{get("eva.still_when", lang)}</span></li>
-          <li data-state="later"><span class="cap cap-black" aria-hidden="true"></span><strong>{get("eva.sparkling", lang)}</strong><span>{get("eva.sparkling_when", lang)}</span></li>
-        </ol>
+        <ul class="release">
+          <li>{icon("check", "i eva-check")}<strong>{get("eva.still", lang)}</strong><span>{get("eva.still_when", lang)}</span></li>
+          <li>{icon("check", "i eva-check")}<strong>{get("eva.sparkling", lang)}</strong><span>{get("eva.sparkling_when", lang)}</span></li>
+        </ul>
         <a class="btn btn-light" href="{home_path}?message={eva_prefill}#contact">{get("eva.cta", lang)} {icon("arrow")}</a>
         <p class="fine">{get("eva.note", lang)}</p>
       </div>
     </article>
+    <div class="eva-gallery">
+      <figure>
+        <img src="{v('/assets/img/eva/still-bottle.jpg')}" alt="{get('eva.gallery.still_alt', lang)}" loading="lazy" width="733" height="1100">
+        <figcaption>{get("eva.gallery.still_caption", lang)}</figcaption>
+      </figure>
+      <figure>
+        <img src="{v('/assets/img/eva/bottle-detail.jpg')}" alt="{get('eva.gallery.detail_alt', lang)}" loading="lazy" width="1100" height="733">
+        <figcaption>{get("eva.gallery.detail_caption", lang)}</figcaption>
+      </figure>
+      <figure>
+        <img src="{v('/assets/img/eva/wholesale-case.jpg')}" alt="{get('eva.gallery.case_alt', lang)}" loading="lazy" width="1100" height="733">
+        <figcaption>{get("eva.gallery.case_caption", lang)}</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
